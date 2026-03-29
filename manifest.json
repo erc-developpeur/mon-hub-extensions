@@ -1,0 +1,47 @@
+{
+    "manifest_version": 3,
+    "name": "Mon Mega Hub - Assistant",
+    "version": "3.0",
+    "description": "Assistant intelligent intégré aux pages web pour Mega Hub.",
+    "permissions": [
+        "storage",
+        "activeTab",
+        "tabs",
+        "notifications",
+        "alarms",
+        "identity"
+    ],
+    "host_permissions": [
+        "https://mega-hub-seven.vercel.app/*",
+        "https://mon-mega-hub.vercel.app/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "Mon Mega Hub"
+    },
+    "content_scripts": [
+        {
+            "matches": ["<all_urls>"],
+            "exclude_matches": ["https://mega-hub-seven.vercel.app/*"],
+            "js": ["content.js"],
+            "css": ["content.css"]
+        },
+        {
+            "matches": [
+                "https://mega-hub-seven.vercel.app/*",
+                "https://mon-mega-hub.vercel.app/*"
+            ],
+            "js": ["auth-bridge.js"],
+            "run_at": "document_idle"
+        }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": ["assets/*"],
+            "matches": ["<all_urls>"]
+        }
+    ]
+}
